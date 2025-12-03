@@ -18,7 +18,7 @@ public class TaskRepositoryImpl implements TaskRepository {
 
     private final DataSourceConfig dataSourceConfig;
 
-    private final String FIND_BY_ID = """
+    private  final String FIND_BY_ID = """
             SELECT t.id as task_id,
                    t.title as task_title,
                    t.description as task_description,
@@ -27,7 +27,7 @@ public class TaskRepositoryImpl implements TaskRepository {
             FROM tasks t
             WHERE t.id = ?""";
 
-    private final String FIND_ALL_BY_USER_ID = """
+    private final  String FIND_ALL_BY_USER_ID = """
             SELECT t.id as task_id,
                    t.title as task_title,
                    t.description as task_description,

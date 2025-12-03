@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import org.example.tasklist.domain.exception.ResourceNotFoundException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.filter.GenericFilterBean;
 
 import java.io.IOException;
@@ -24,6 +25,7 @@ public class JwtTokenFilter extends GenericFilterBean {
         if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
             bearerToken = bearerToken.substring(7);
         }
+        SecurityContextRepository
         if (bearerToken != null && jwtTokenProvider.isValid(bearerToken)){
             try {
                 Authentication authentication = jwtTokenProvider.getAuthentication(bearerToken);
