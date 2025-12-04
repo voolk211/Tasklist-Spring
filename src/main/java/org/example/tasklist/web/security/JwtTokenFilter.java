@@ -25,7 +25,6 @@ public class JwtTokenFilter extends GenericFilterBean {
         if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
             bearerToken = bearerToken.substring(7);
         }
-        SecurityContextRepository
         if (bearerToken != null && jwtTokenProvider.isValid(bearerToken)){
             try {
                 Authentication authentication = jwtTokenProvider.getAuthentication(bearerToken);
